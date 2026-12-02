@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UnDetallito · Regalos Digitales Interactivos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="commerce.css" />
+</head>
+<body data-theme="nochebuena" data-occasion="navidad">
+
+  <div class="snow-overlay"></div>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="urgency-topbar" id="landingUrgencyBar" data-i18n="urgency">
+    ✨ De 1 a 31 fechas de sorpresas · Créalo gratis en 5 min
+  </div>
+
+  <!-- SELECTOR DE IDIOMA GLOBAL (8 idiomas) -->
+  <div class="floating-lang-box" id="floatingLangBox">
+    <select class="lang-select-control" id="langSelectTop" aria-label="Idioma">
+      <option value="es">🇪🇸 ES</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="pt">🇧🇷 PT</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+  </div>
+
+  <!-- CHAT DE SOPORTE AL ASESOR (ANÓNIMO) -->
+  <button type="button" class="floating-wa-support" id="floatingWaSupportBtn" data-i18n="supportBtn">
+    💬 ¿Necesitas ayuda? Escríbele a soporte
+  </button>
+
+  <!-- ==================== 1. LANDING PAGE ==================== -->
+  <div class="landing-wrap" id="landingView">
+
+    <div class="draft-resume-bar hidden" id="draftResumeBanner">
+      <span>✨ <span data-i18n="draftFor">Borrador para</span> <strong id="draftRecipientName">Valentina</strong></span>
+      <button type="button" class="draft-resume-btn" id="btnResumeDraft" data-i18n="draftContinue">Continuar →</button>
+    </div>
+
+    <header class="landing-hero">
+      <div class="occasion-pills-row" id="landingOccasionPills">
+        <button type="button" class="occ-pill active" data-occ="navidad" data-i18n="occNavidad">🎄 Navidad</button>
+        <button type="button" class="occ-pill" data-occ="aniversario" data-i18n="occAniv">❤️ Aniversario</button>
+        <button type="button" class="occ-pill" data-occ="cumpleanos" data-i18n="occCumple">🎂 Cumpleaños</button>
+        <button type="button" class="occ-pill" data-occ="amor" data-i18n="occAmor">💘 Detallito</button>
+      </div>
+
+      <h1 class="landing-h1" data-i18n-html="heroH1">Un regalo digital que <em>nunca va a olvidar</em></h1>
+      <p class="landing-sub" data-i18n-html="heroSub">
+        Personaliza <strong>de 1 a 31 puertas</strong> con tus fotos, audios, canciones de Spotify, cartas y vales. Se abre 1 puerta cada día en su celular.
+      </p>
+
+      <!-- PRECIO PROTAGONISTA -->
+      <div class="hero-price-spotlight">
+        <div class="currency-switch" style="margin-bottom:6px;">
+          <button type="button" class="curr-btn active" data-curr="COP">🇨🇴 COP</button>
+          <button type="button" class="curr-btn" data-curr="USD">🌎 USD</button>
+        </div>
+        <div><span class="hero-price-badge" data-i18n="launchBadge">🔥 OFERTA LANZAMIENTO · 60% OFF</span></div>
+        <div class="hero-price-main-row">
+          <span class="hero-price-giant" id="heroGiantPrice">$10.000 COP</span>
+          <span class="hero-price-old" id="heroOldPrice">$24.900 COP</span>
+        </div>
+        <div class="hero-price-note" id="heroPriceSubnote">
+          Pago único · Nequi o Llave Bre-B (cualquier banco) · Hasta 31 fechas
+        </div>
+      </div>
+
+      <button type="button" class="hero-cta-main" id="btnHeroStartWizard" data-i18n="ctaCreate">
+        🎁 Crear calendario gratis
+      </button>
+      <div class="hero-microcopy" data-i18n="microcopy">
+        Pruébalo gratis · Solo pagas al final si decides enviarlo
+      </div>
+    </header>
+
+    <!-- DEMO EN VIVO -->
+    <section class="landing-card" id="landingDemoCard">
+      <div class="demo-eyebrow" data-i18n="demoEyebrow">👆 Toca una puerta para probarlo en vivo</div>
+      <div class="demo-header-mini">
+        <h3 data-i18n="demoForName">Para Valentina ♥</h3>
+        <p data-i18n="demoSub">Ejemplo interactivo · Toca para abrir sorpresas y envoltorios 3D:</p>
+      </div>
+      <div class="demo-doors-grid">
+        <button type="button" class="demo-door-btn" data-demo-day="1">
+          <span class="demo-door-num">1</span>
+          <span class="demo-door-lbl" data-i18n="demoDoor1">💌 Carta</span>
+        </button>
+        <button type="button" class="demo-door-btn alt-green" data-demo-day="9">
+          <span class="demo-door-num">9</span>
+          <span class="demo-door-lbl" data-i18n="demoDoor9">🎵 Spotify</span>
+        </button>
+        <button type="button" class="demo-door-btn alt-green" data-demo-day="14">
+          <span class="demo-door-num">14</span>
+          <span class="demo-door-lbl" data-i18n="demoDoor14">🎟️ Vale</span>
+        </button>
+        <button type="button" class="demo-door-btn alt-gold" data-demo-day="24">
+          <span class="demo-door-num">24</span>
+          <span class="demo-door-lbl" data-i18n="demoDoor24">✨ Gran Día</span>
+        </button>
+      </div>
+      <div class="wrap-options-grid" style="margin-top:10px;">
+        <button type="button" class="wrap-opt-btn demo-wrap-btn" data-demo-wrap="sobre" data-i18n="demoWrapSobre">💌 Abrir Sobre</button>
+        <button type="button" class="wrap-opt-btn demo-wrap-btn" data-demo-wrap="caja" data-i18n="demoWrapCaja">🎁 Abrir Caja</button>
+        <button type="button" class="wrap-opt-btn demo-wrap-btn" data-demo-wrap="puerta" data-i18n="demoWrapPuerta">🚪 Abrir Puerta</button>
+      </div>
+    </section>
+
+    <!-- 3 PASOS -->
+    <section class="landing-card">
+      <h2 class="section-title-landing" data-i18n="howTitle">¿Cómo funciona?</h2>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-num-circle">1</div>
+          <div>
+            <h4 data-i18n="step1H">Elige nombres, estilo y de 1 a 31 fechas</h4>
+            <p data-i18n="step1P">Navidad, aniversario, cumpleaños o cuenta regresiva.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num-circle">2</div>
+          <div>
+            <h4 data-i18n="step2H">Personaliza gratis tus sorpresas</h4>
+            <p data-i18n="step2P">Fotos, notas de voz, Spotify, videos, cartas y vales.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num-circle">3</div>
+          <div>
+            <h4 data-i18n="step3H">Actívalo al instante y envíalo por link</h4>
+            <p data-i18n="step3P">Subes tu comprobante, recibes tu código automático en pantalla y lo envías.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALETAS -->
+    <section class="landing-card">
+      <h2 class="section-title-landing" data-i18n="paletteTitle">Elige un estilo o crea tu paleta</h2>
+      <div class="palette-grid" id="landingPaletteGrid"></div>
+      <div class="custom-palette-box hidden" id="landingCustomPaletteBox">
+        <div class="custom-color-pickers">
+          <label class="color-pick-item"><span data-i18n="colBg">Fondo</span><input type="color" id="landColBg" value="#2b0918" /></label>
+          <label class="color-pick-item"><span data-i18n="colDoors">Puertas</span><input type="color" id="landColPri" value="#c92a5a" /></label>
+          <label class="color-pick-item"><span data-i18n="colAcc">Acentos</span><input type="color" id="landColAcc" value="#f5c451" /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="landing-card" style="text-align:center;" id="pricingSection">
+      <h2 class="section-title-landing" data-i18n="pricingTitle">Precios claros · Pago único</h2>
+      <div class="currency-switch">
+        <button type="button" class="curr-btn active" data-curr="COP">🇨🇴 Colombia (COP)</button>
+        <button type="button" class="curr-btn" data-curr="USD">🌎 Internacional (USD)</button>
+      </div>
+
+      <div class="pricing-plans-grid">
+        <div class="plan-box featured">
+          <span class="plan-ribbon" data-i18n="planMostChosen">MÁS ELEGIDO</span>
+          <div style="font-weight:800; font-size:0.95rem;" data-i18n="plan1Title">🎁 1 Calendario (1 a 31 fechas)</div>
+          <div class="plan-price-row">
+            <span class="plan-price-big" id="planSinglePrice">$10.000 COP</span>
+            <span class="plan-price-old" id="planSingleOld">$24.900 COP</span>
+          </div>
+          <div style="font-size:0.78rem; color:#dcffe9; font-weight:700;" data-i18n="plan1Desc">
+            Envoltorio 3D + Fotos, Voz, Spotify y Vales + Código automático 24/7
+          </div>
+        </div>
+
+        <div class="plan-box">
+          <span class="plan-ribbon" style="background:#72eba8;" data-i18n="planPackRibbon">PACK X2 AHORRO</span>
+          <div style="font-weight:800; font-size:0.92rem;" data-i18n="plan2Title">💝 2 Calendarios Independientes</div>
+          <div class="plan-price-row">
+            <span class="plan-price-big" id="planPackPrice">$16.900 COP</span>
+            <span class="plan-price-old" id="planPackOld">$49.800 COP</span>
+          </div>
+          <div style="font-size:0.76rem; color:rgba(255,255,255,0.8);" data-i18n="plan2Desc">
+            Recibes 2 códigos únicos de activación al instante.
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="hero-cta-main" id="btnPricingStartWizard" style="margin-top:14px;" data-i18n="btnStartFree">
+        ✨ Empezar gratis ahora
+      </button>
+    </section>
+
+    <!-- 3 FAQs -->
+    <section class="landing-card">
+      <h2 class="section-title-landing" data-i18n="faqTitle">Dudas rápidas</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span data-i18n="faq1Q">¿Cómo recibo mi código al pagar?</span> <span>＋</span></summary>
+          <p data-i18n="faq1A">Pagas por Nequi / Llave Bre-B (desde cualquier banco) o PayPal, adjuntas la captura ahí mismo y el sistema te entrega tu código único al instante en pantalla.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq2Q">¿Cuántas fechas puedo poner y necesita app?</span> <span>＋</span></summary>
+          <p data-i18n="faq2A">De 1 hasta 31 fechas en cualquier mes. No requiere instalar nada: abre directo desde el enlace en iPhone y Android.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq3Q">¿Puede abrir puertas antes de tiempo?</span> <span>＋</span></summary>
+          <p data-i18n="faq3A">No. Cada puerta se desbloquea únicamente al llegar su fecha a las 12:00 a.m.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div data-i18n="footerTag">UnDetallito · Regalos digitales personalizados</div>
+      <button type="button" class="seller-secret-link" id="btnOpenSellerAdmin">🔐 Admin</button>
+    </footer>
+  </div>
+
+  <div class="landing-sticky-bottom" id="landingStickyBottom">
+    <button type="button" class="hero-cta-main" id="btnStickyStartWizard" data-i18n="stickyCta">
+      🎁 Crear calendario gratis · Hasta 31 fechas
+    </button>
+  </div>
+
+  <!-- ==================== 2. CREATOR STUDIO ==================== -->
+  <nav class="top-toolbar hidden" id="topToolbar">
+    <div class="mode-tabs">
+      <button class="mode-btn" id="btnBackToLanding" type="button" title="Inicio">🏠</button>
+      <button class="mode-btn active" id="btnViewMode" type="button" data-i18n="tabView">🎁 Vista</button>
+      <button class="mode-btn" id="btnEditMode" type="button">✏️ Personalizar (24)</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="paid-badge-pill hidden" id="creatorPaidStatusBadge" data-i18n="badgeActivated">✓ Activado</span>
+      <label class="demo-toggle">
+        <input type="checkbox" id="chkUnlockAll" />
+        <span data-i18n="testModeLbl">Modo Prueba</span>
+      </label>
+    </div>
+  </nav>
+
+  <div class="toast-msg hidden" id="toastMsg">¡Guardado!</div>
+
+  <main class="app-container hidden" id="mainAppContainer">
+    <section id="calendarView">
+      <header class="calendar-hero">
+        <div class="hero-lights">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <div class="hero-crest" id="heroCrest">🎄 ✨ 🎁 ✨ 🎄</div>
+        <div class="calendar-eyebrow-pill" id="heroEyebrowPill">✨ CALENDARIO DE SORPRESAS ✨</div>
+        <h1 class="calendar-recipient">
+          <span class="para-script" data-i18n="forWord">Para</span>
+          <span class="recipient-name-highlight" id="recipientHeading">Valentina</span>
+        </h1>
+        <div class="hero-divider">
+          <span class="divider-line"></span><span class="divider-heart">♥</span><span class="divider-line"></span>
+        </div>
+        <p class="calendar-subtitle" id="senderSubheading">
+          24 sorpresas preparadas con amor por <strong>Sebastián</strong>
+        </p>
+        <div class="hero-badges-row">
+          <div class="hero-progress-pill" id="heroProgressPill">🎁 0 de 24 abiertas</div>
+          <button type="button" class="hero-reminder-btn" id="btnOpenReminderModal" data-i18n="dailyReminderBtn">⏰ Recordatorio diario</button>
+        </div>
+        <div class="hero-catchup-banner hidden" id="heroCatchupBanner">
+          ✨ ¡Tienes sorpresas listas para abrir!
+        </div>
+      </header>
+      <div class="bento-grid" id="bentoGrid"></div>
+    </section>
+
+    <section id="editorView" class="hidden">
+      <div class="editor-panel">
+        <div class="editor-top-row">
+          <div>
+            <h2 class="editor-title" data-i18n="edTitle">Personaliza tu Regalo</h2>
+            <p class="editor-desc" data-i18n="edDesc">Autoguardado activo · De 1 hasta 31 fechas.</p>
+          </div>
+          <span class="autosave-badge" id="autosaveBadge" data-i18n="edSaved">✓ Guardado</span>
+        </div>
+
+        <div class="date-range-card" style="margin-bottom:12px;">
+          <div class="form-row-2">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="selEditorOccasion" data-i18n="edOccLbl">🎉 Ocasión</label>
+              <select id="selEditorOccasion" class="form-select">
+                <option value="navidad" data-i18n="occNavidad">🎄 Navidad</option>
+                <option value="aniversario" data-i18n="occAniv">❤️ Aniversario</option>
+                <option value="cumpleanos" data-i18n="occCumple">🎂 Cumpleaños</option>
+                <option value="amor" data-i18n="occAmor">💘 Detallito</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="selEditorWrap" data-i18n="edWrapLbl">🎀 Envoltorio 3D</label>
+              <select id="selEditorWrap" class="form-select">
+                <option value="sobre" data-i18n="wrapOptSobre">💌 Sobre lacrado</option>
+                <option value="caja" data-i18n="wrapOptCaja">🎁 Caja con lazo</option>
+                <option value="puerta" data-i18n="wrapOptPuerta">🚪 Puerta mágica</option>
+              </select>
+            </div>
+          </div>
+          <label style="font-size:0.76rem; color:var(--gold-light); display:block; margin-top:4px;" data-i18n="edPalLbl">🎨 Paleta de colores</label>
+          <div class="palette-grid" id="editorPaletteGrid"></div>
+          <div class="custom-palette-box hidden" id="editorCustomPaletteBox">
+            <div class="custom-color-pickers">
+              <label class="color-pick-item"><span data-i18n="colBg">Fondo</span><input type="color" id="edColBg" value="#2b0918" /></label>
+              <label class="color-pick-item"><span data-i18n="colDoors">Puertas</span><input type="color" id="edColPri" value="#c92a5a" /></label>
+              <label class="color-pick-item"><span data-i18n="colAcc">Acentos</span><input type="color" id="edColAcc" value="#f5c451" /></label>
+            </div>
+          </div>
+          <button type="button" class="demo-unwrap-trigger" id="btnPreviewUnwrapInEditor" data-i18n="btnPreviewWrap">👀 Probar animación del envoltorio</button>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="inpRecipient" data-i18n="lblWhoFor">¿Para quién es? *</label>
+            <input type="text" id="inpRecipient" class="form-input" required placeholder="Su nombre..." data-i18n-placeholder="phTheirName" />
+          </div>
+          <div class="form-group">
+            <label for="inpSender" data-i18n="lblYourName">Tu nombre *</label>
+            <input type="text" id="inpSender" class="form-input" required placeholder="Tu nombre..." data-i18n-placeholder="phYourName" />
+          </div>
+        </div>
+
+        <div class="date-range-card">
+          <div class="date-range-header">
+            <label data-i18n="lblDatesRange">📅 Fechas * (1 hasta 31 fechas)</label>
+            <span class="date-range-pill" id="dateRangeSummaryBadge">24 puertas</span>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group" style="margin-bottom:4px;">
+              <label for="inpStartDate" data-i18n="lblStart">Inicio *</label>
+              <input type="date" id="inpStartDate" class="form-input" required value="2026-12-01" />
+            </div>
+            <div class="form-group" style="margin-bottom:4px;">
+              <label for="inpEndDate" data-i18n="lblEnd">Fin *</label>
+              <input type="date" id="inpEndDate" class="form-input" required value="2026-12-24" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label id="lblDoorSelector">Elige la puerta que quieres editar (1 al 24)</label>
+          <div class="door-selector-grid" id="doorSelectorGrid"></div>
+        </div>
+
+        <div class="door-edit-card">
+          <div class="door-edit-card-header">
+            <span class="door-edit-badge" id="inpDoorDateLabel">Puerta 9</span>
+          </div>
+
+          <div class="form-group">
+            <label for="selDoorType" data-i18n="lblSurpriseType">Tipo de sorpresa</label>
+            <select id="selDoorType" class="form-select">
+              <option value="letter" data-i18n="optLetter">💌 Carta / Mensaje</option>
+              <option value="voucher" data-i18n="optVoucher">🎟️ Vale descargable</option>
+              <option value="photo" data-i18n="optPhoto">📸 Foto especial</option>
+              <option value="video" data-i18n="optVideo">🎬 Video</option>
+              <option value="voice" data-i18n="optVoice">🎙️ Nota de voz</option>
+              <option value="song" data-i18n="optSong">🎵 Canción (Spotify / Audio)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inpDoorTitle" id="lblDoorTitle">Título</label>
+            <input type="text" id="inpDoorTitle" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="inpDoorBody" id="lblDoorBody">Mensaje</label>
+            <textarea id="inpDoorBody" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-group hidden" id="spotifyLinkGroup">
+            <label for="inpSpotifyUrl" data-i18n="lblSpotify">🟢 Link de Spotify</label>
+            <input type="url" id="inpSpotifyUrl" class="form-input" placeholder="https://open.spotify.com/track/..." />
+          </div>
+
+          <div class="form-group hidden" id="photoUploadGroup">
+            <label for="inpPhotoFile" data-i18n="lblUploadPhoto">📸 Subir foto</label>
+            <input type="file" id="inpPhotoFile" accept="image/*" class="form-input" />
+          </div>
+
+          <div class="form-group hidden" id="videoUploadGroup">
+            <label for="inpVideoUrl" data-i18n="lblUploadVideo">🎬 Enlace YouTube / MP4 o archivo</label>
+            <input type="url" id="inpVideoUrl" class="form-input" placeholder="https://..." />
+            <input type="file" id="inpVideoFile" accept="video/*" class="form-input" style="margin-top:6px;" />
+            <span id="videoStatusText" class="field-hint"></span>
+          </div>
+
+          <div class="form-group hidden" id="audioRecordGroup">
+            <label id="lblAudioGroup" data-i18n="optVoice">🎙️ Nota de voz</label>
+            <div class="record-controls">
+              <button type="button" class="btn-record" id="btnRecordVoice" data-i18n="btnRecord">🎙️ Grabar voz</button>
+              <span id="recordStatusText" style="font-size:0.76rem; color:var(--gold-light);" data-i18n="lblAudioReady">Audio listo</span>
+            </div>
+            <input type="file" id="inpAudioFile" accept="audio/*" class="form-input" style="margin-top:8px;" />
+          </div>
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" class="btn-primary-gold" id="btnSaveDoor" data-i18n="btnSeePreview">👀 Ver cómo queda mi calendario</button>
+          <button type="button" class="btn-whatsapp" id="btnShareWhatsApp" data-i18n="btnActivateSend">🎁 Activar y Enviar Regalo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-date-pill hidden" id="bottomCreatorBar">
+    <button type="button" class="sound-toggle-btn" id="btnToggleSound">🔔</button>
+    <span id="currentDatePillText">☀️ hoy</span>
+    <button type="button" class="share-quick-btn" id="btnQuickShare" data-i18n="btnSendGiftShort">🎁 Enviar Regalo</button>
+  </div>
+
+  <!-- ==================== 3. ENVOLTORIO 3D ==================== -->
+  <div class="unwrap-overlay hidden" id="unwrapOverlay">
+    <div class="unwrap-stage">
+      <div style="font-size:0.74rem; color:var(--gold-light); text-transform:uppercase; font-weight:800;" data-i18n="unwrapEyebrow">✨ Alguien preparó algo mágico para ti ✨</div>
+      <div class="unwrap-3d-scene" id="unwrap3dScene"></div>
+      <div class="unwrap-for-name" id="unwrapRecipient">Para Valentina</div>
+      <p style="font-size:0.84rem; color:rgba(255,255,255,0.85); margin-bottom:14px;" id="unwrapSender">Con mucho amor, Sebastián ♥</p>
+      <button type="button" class="hero-cta-main" id="btnUnwrapOpen">💌 Romper sello y abrir sobre</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. WIZARD (3 PASOS) ==================== -->
+  <div class="modal-backdrop" id="wizardModal">
+    <div class="modal-stage">
+      <div class="share-modal-card">
+        <div class="wizard-steps-dots">
+          <span class="wiz-dot active" id="wizDot1" data-i18n="wizDot1">1 · Nombres</span>
+          <span class="wiz-dot" id="wizDot2" data-i18n="wizDot2">2 · Estilo</span>
+          <span class="wiz-dot" id="wizDot3" data-i18n="wizDot3">3 · Fechas</span>
+        </div>
+
+        <div id="wizStep1">
+          <div class="share-modal-header">
+            <h3 data-i18n="wiz1H">¿Para quién es el regalo?</h3>
+            <p data-i18n="wiz1Sub">Ambos nombres son obligatorios.</p>
+          </div>
+          <div class="wiz-error-banner hidden" id="wizErrorMsg1"></div>
+          <div class="occasion-pills-row" id="wizOccasionRow" style="justify-content:center;">
+            <button type="button" class="occ-pill active" data-occ="navidad" data-i18n="occNavidad">🎄 Navidad</button>
+            <button type="button" class="occ-pill" data-occ="aniversario" data-i18n="occAniv">❤️ Aniversario</button>
+            <button type="button" class="occ-pill" data-occ="cumpleanos" data-i18n="occCumple">🎂 Cumpleaños</button>
+            <button type="button" class="occ-pill" data-occ="amor" data-i18n="occAmor">💘 Detallito</button>
+          </div>
+          <div class="form-group">
+            <label for="wizInpRecipient" data-i18n="wizRecLbl">Nombre de quien recibe *</label>
+            <input type="text" id="wizInpRecipient" class="form-input" required placeholder="Escribe su nombre..." data-i18n-placeholder="phTheirName" />
+          </div>
+          <div class="form-group">
+            <label for="wizInpSender" data-i18n="wizSndLbl">Tu nombre o firma *</label>
+            <input type="text" id="wizInpSender" class="form-input" required placeholder="Escribe tu nombre..." data-i18n-placeholder="phYourName" />
+          </div>
+          <button type="button" class="btn-primary-gold" id="btnWizNext1" style="width:100%;" data-i18n="btnNext">Siguiente →</button>
+        </div>
+
+        <div id="wizStep2" class="hidden">
+          <div class="share-modal-header">
+            <h3 data-i18n="wiz2H">Colores y envoltorio 3D</h3>
+          </div>
+          <div class="palette-grid" id="wizPaletteGrid"></div>
+          <div class="custom-palette-box hidden" id="wizCustomPaletteBox">
+            <div class="custom-color-pickers">
+              <label class="color-pick-item"><span data-i18n="colBg">Fondo</span><input type="color" id="wizColBg" value="#2b0918" /></label>
+              <label class="color-pick-item"><span data-i18n="colDoors">Puertas</span><input type="color" id="wizColPri" value="#c92a5a" /></label>
+              <label class="color-pick-item"><span data-i18n="colAcc">Acentos</span><input type="color" id="wizColAcc" value="#f5c451" /></label>
+            </div>
+          </div>
+          <div class="wrap-options-grid" id="wizWrapGrid" style="margin-top:10px;">
+            <button type="button" class="wrap-opt-btn active" data-wrap="sobre" data-i18n-html="wizWrapSobre">💌<br>Sobre</button>
+            <button type="button" class="wrap-opt-btn" data-wrap="caja" data-i18n-html="wizWrapCaja">🎁<br>Caja</button>
+            <button type="button" class="wrap-opt-btn" data-wrap="puerta" data-i18n-html="wizWrapPuerta">🚪<br>Puerta</button>
+          </div>
+          <button type="button" class="demo-unwrap-trigger" id="btnWizPreviewWrap" data-i18n="btnTestAnim">✨ Probar animación</button>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button type="button" class="btn-preview-recipient" id="btnWizBack2" style="flex:1;" data-i18n="btnBack">← Atrás</button>
+            <button type="button" class="btn-primary-gold" id="btnWizNext2" style="flex:2;" data-i18n="btnDatesNext">Fechas →</button>
+          </div>
+        </div>
+
+        <div id="wizStep3" class="hidden">
+          <div class="share-modal-header">
+            <h3 data-i18n="wiz3H">Fechas (De 1 hasta 31 días)</h3>
+            <p data-i18n="wiz3Sub">Selecciona libremente hasta 31 fechas seguidas.</p>
+          </div>
+          <div class="wiz-error-banner hidden" id="wizErrorMsg3"></div>
+          <div class="duration-presets-grid">
+            <button type="button" class="dur-preset-btn" data-days="7" data-i18n="days7">7 días</button>
+            <button type="button" class="dur-preset-btn" data-days="14" data-i18n="days14">14 días</button>
+            <button type="button" class="dur-preset-btn active" data-days="24" data-i18n="days24">24 días</button>
+            <button type="button" class="dur-preset-btn" data-days="31" data-i18n="days31">31 días</button>
+          </div>
+          <div class="form-row-2" style="margin-top:12px;">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="wizStartDate" data-i18n="lblStart">Inicio *</label>
+              <input type="date" id="wizStartDate" class="form-input" required value="2026-12-01" />
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+              <label for="wizEndDate" data-i18n="lblEnd">Fin *</label>
+              <input type="date" id="wizEndDate" class="form-input" required value="2026-12-24" />
+            </div>
+          </div>
+          <div id="wizDaysCountBadge" style="font-size:0.76rem; color:var(--gold-light); font-weight:700; text-align:center; margin-bottom:10px;">
+            ✅ 24 fechas seleccionadas (máx. 31)
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-preview-recipient" id="btnWizBack3" style="flex:1;" data-i18n="btnBack">← Atrás</button>
+            <button type="button" class="btn-primary-gold" id="btnWizFinish" style="flex:2;" data-i18n="btnCreateFinish">✨ Crear calendario</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnCloseWizard" data-i18n="btnClose">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 5. PAYWALL AUTOMÁTICO (SOLO NEQUI / LLAVE BRE-B & PAYPAL) ==================== -->
+  <div class="modal-backdrop" id="paywallModal">
+    <div class="modal-stage">
+      <div class="share-modal-card" style="max-height:88vh; overflow-y:auto;">
+        <div class="share-modal-header" style="margin-bottom:8px;">
+          <h3 data-i18n="pwTitle">🎁 Activa y envía tu regalo</h3>
+          <p id="pwGiftSummary">Para Valentina · 24 fechas</p>
+        </div>
+
+        <div class="plan-choice-pills">
+          <button type="button" class="plan-pill-radio active" data-plan="single">
+            <strong data-i18n="pwPlan1">1 Calendario</strong><br>
+            <span id="pwPlanSinglePrice" style="color:var(--gold-light); font-weight:800; font-size:0.95rem;">$10.000 COP</span>
+          </button>
+          <button type="button" class="plan-pill-radio" data-plan="pack2">
+            <strong data-i18n="pwPlan2">Pack x2 Ahorro</strong><br>
+            <span id="pwPlanPackPrice" style="color:var(--gold-light); font-weight:800; font-size:0.95rem;">$16.900 COP</span>
+          </button>
+        </div>
+
+        <!-- SOLO 2 MÉTODOS: NEQUI / LLAVE BRE-B Y PAYPAL -->
+        <div class="pay-tabs-2">
+          <button type="button" class="pay-tab-btn active" data-paytab="nequi_daviplata" data-i18n="pwTabNequi">📲 Nequi / Llave Bre-B</button>
+          <button type="button" class="pay-tab-btn" data-paytab="paypal" data-i18n="pwTabPaypal">🌎 PayPal (USD)</button>
+        </div>
+
+        <!-- TAB 1: NEQUI / LLAVE BRE-B (DESDE CUALQUIER BANCO EN COLOMBIA) -->
+        <div id="payTabNequi">
+          <div class="nequi-box">
+            <div><span data-i18n="pwStep1Nequi">1. Transfiere desde Nequi o cualquier banco con Llave Bre-B</span> <strong id="pwActiveAmountText">$10.000 COP</strong>:</div>
+            <img id="pwNequiQrImg" class="qr-preview-img hidden" alt="QR Pago" />
+            <div class="nequi-number-row">
+              <span id="pwNequiInfoText" style="font-size:0.8rem;">Nequi / Llave Bre-B: 317 310 4097</span>
+              <button type="button" class="draft-resume-btn" id="btnCopyNequi" data-i18n="btnCopyKey">Copiar llave</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PAYPAL USD -->
+        <div id="payTabPaypal" class="hidden">
+          <div class="nequi-box" style="text-align:center;">
+            <div style="margin-bottom:8px;"><span data-i18n="pwStep1Paypal">1. Realiza el pago seguro en PayPal por</span> <strong id="pwPaypalAmountText">$4.00 USD</strong>:</div>
+            <button type="button" class="btn-primary-gold" id="btnPayPaypalLink" style="width:100%;" data-i18n="btnOpenPaypal">
+              🌎 Abrir PayPal (@UnDetallitoRegalo)
+            </button>
+          </div>
+        </div>
+
+        <!-- VERIFICADOR AUTOMÁTICO DE CÓDIGO DE 1 SOLO USO -->
+        <div class="auto-verify-card">
+          <div style="font-size:0.8rem; font-weight:800; color:#dcffe9; margin-bottom:5px;" data-i18n="pwStep2Title">
+            ⚡ 2. Recibe tu código único automáticamente
+          </div>
+          <p style="font-size:0.73rem; color:rgba(255,255,255,0.85); margin-bottom:8px;" data-i18n="pwStep2Sub">
+            Adjunta la captura del comprobante y deja tu WhatsApp o correo para entregarte tu código de un solo uso al instante:
+          </p>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="file" id="inpReceiptFile" accept="image/*" class="form-input" style="font-size:0.75rem; padding:7px;" />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="inpBuyerContact" class="form-input" placeholder="Tu teléfono WhatsApp o correo electrónico *" data-i18n-placeholder="phBuyerContact" style="font-size:0.82rem; padding:8px 10px;" />
+          </div>
+          <button type="button" class="btn-whatsapp" id="btnAutoVerifyReceipt" style="width:100%; font-size:0.84rem; padding:11px;" data-i18n="btnVerifyGen">
+            ⚡ Verificar comprobante y generar código
+          </button>
+          <div id="autoVerifyStatusText" style="font-size:0.74rem; color:var(--gold-light); margin-top:6px; text-align:center;"></div>
+
+          <div class="generated-code-banner hidden" id="generatedCodeBanner">
+            <div style="font-size:0.74rem; color:#dcffe9; font-weight:800;" data-i18n="pwVerifiedTag">🎉 ¡PAGO VERIFICADO! TU CÓDIGO DE 1 SOLO USO:</div>
+            <div id="lblGeneratedOneTimeCode" style="font-size:1.55rem; font-weight:900; color:var(--gold-light); letter-spacing:0.12em; margin:6px 0;">UD-XXXXXX</div>
+            <div id="lblGeneratedBonusCode" class="hidden" style="font-size:0.78rem; color:#fff; margin-bottom:8px; font-weight:700;"></div>
+            <button type="button" class="btn-primary-gold" id="btnUseGeneratedCodeNow" style="width:100%; margin-bottom:6px;" data-i18n="btnUseCodeNow">
+              🔓 Usar este código y enviar mi regalo ahora
+            </button>
+            <button type="button" class="btn-preview-recipient" id="btnSendCodeToBuyerWa" style="width:100%; font-size:0.76rem;" data-i18n="btnSaveCodeWa">
+              📲 Guardarme este código en mi WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="unlock-code-box">
+          <label for="inpUnlockCode" style="font-size:0.74rem; color:var(--gold-light); display:block; text-align:center;" data-i18n="pwHaveCode">
+            🔑 ¿Ya tienes un código sin usar? Ingrésalo aquí:
+          </label>
+          <div class="unlock-row">
+            <input type="text" id="inpUnlockCode" class="form-input" maxlength="12" placeholder="UD-XXXXXX" />
+            <button type="button" class="btn-primary-gold" id="btnVerifyUnlockCode" style="white-space:nowrap;" data-i18n="btnActivateCode">🔓 Activar</button>
+          </div>
+          <button type="button" class="seller-secret-link" id="btnWaManualSupport" style="display:block; width:100%; text-align:center; color:#9ef7c2; margin-top:10px;" data-i18n="supportBtn">
+            💬 ¿Necesitas ayuda? Escríbele a soporte
+          </button>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnClosePaywall" data-i18n="btnBackClose">Volver ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 6. PANEL ADMIN ==================== -->
+  <div class="modal-backdrop" id="sellerAdminModal">
+    <div class="modal-stage">
+      <div class="share-modal-card" style="max-height:86vh; overflow-y:auto;">
+        <div class="share-modal-header">
+          <h3>🔐 Panel Administrador</h3>
+          <p>Historial de pagos verificados y códigos únicos de 1 uso.</p>
+        </div>
+
+        <div class="nequi-box">
+          <label style="font-size:0.76rem; color:var(--gold-light); font-weight:800;">🧾 Comprobantes Verificados</label>
+          <div id="admAuditList" style="margin-top:6px; max-height:165px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="nequi-box">
+          <label style="font-size:0.76rem; color:var(--gold-light); font-weight:800;">⚡ Crear Código Único de 1 Uso</label>
+          <div class="unlock-row">
+            <input type="text" id="admOrderInput" class="form-input" placeholder="Referencia o nota" />
+            <button type="button" class="btn-primary-gold" id="btnAdmGenCode">Crear</button>
+          </div>
+          <div style="text-align:center; margin:8px 0;">
+            Código nuevo: <strong id="admGeneratedCode" style="font-size:1.25rem; color:var(--gold-light);">------</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Subir imagen QR Nequi / Llave Bre-B</label>
+          <input type="file" id="admQrFile" accept="image/*" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp de Soporte (Asesor)</label>
+          <input type="text" id="admWaNumber" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Texto Nequi / Llave Bre-B</label>
+          <input type="text" id="admNequiInfo" class="form-input" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Precio 1 (COP)</label>
+            <input type="number" id="admPriceCop" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Pack x2 (COP)</label>
+            <input type="number" id="admPriceCopPack" class="form-input" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Precio PayPal (USD)</label>
+            <input type="text" id="admPriceUsd" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>PIN Admin</label>
+            <input type="text" id="admSellerPin" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Link PayPal.me</label>
+          <input type="url" id="admPaypalUsdUrl" class="form-input" />
+        </div>
+        <button type="button" class="btn-primary-gold" id="btnAdmSaveConfig" style="width:100%;">💾 Guardar</button>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnCloseSellerAdmin">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL COMPARTIR ==================== -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-stage">
+      <div class="share-modal-card">
+        <div class="share-modal-header">
+          <h3 data-i18n="shareTitle">🎁 ¡Tu regalo está listo!</h3>
+          <p data-i18n="shareSub">Copia el enlace permanente o envíaselo directo por WhatsApp.</p>
+        </div>
+        <div class="form-group">
+          <label for="inpGeneratedShareUrl" data-i18n="shareLinkLbl">Enlace único del regalo</label>
+          <div class="share-url-row">
+            <input type="text" id="inpGeneratedShareUrl" class="form-input" readonly />
+            <button type="button" class="btn-copy-link" id="btnCopyOnlyLink" data-i18n="btnCopy">🔗 Copiar</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inpCustomWaMessage" data-i18n="shareMsgLbl">Mensaje para acompañar el link</label>
+          <textarea id="inpCustomWaMessage" class="form-textarea" style="min-height:100px;"></textarea>
+        </div>
+        <div class="share-modal-actions">
+          <button type="button" class="btn-whatsapp" id="btnSendCustomWa" data-i18n="btnSendWa">📲 Enviar a mi persona especial</button>
+          <button type="button" class="btn-preview-recipient" id="btnPreviewRecipientLink" data-i18n="btnPreviewRec">👀 Ver cómo lo recibirá</button>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnCloseShareModal" data-i18n="btnClose">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 8. RECORDATORIO ==================== -->
+  <div class="modal-backdrop" id="reminderModal">
+    <div class="modal-stage">
+      <div class="share-modal-card">
+        <div class="share-modal-header">
+          <h3 data-i18n="remTitle">⏰ Recordatorio Diario</h3>
+        </div>
+        <div class="form-group">
+          <label for="inpReminderTime" data-i18n="remTimeLbl">Hora cada mañana</label>
+          <input type="time" id="inpReminderTime" class="form-input" value="08:30" />
+        </div>
+        <div class="share-modal-actions">
+          <button type="button" class="btn-primary-gold" id="btnEnableWebNotif" data-i18n="remWebBtn">🔔 Activar notificación</button>
+          <button type="button" class="btn-whatsapp" id="btnAddPhoneAlarm" data-i18n="remPhoneBtn">📱 Agregar alarma al celular</button>
+          <button type="button" class="btn-preview-recipient" id="btnAddGoogleCal">📅 Google Calendar</button>
+        </div>
+        <p id="reminderStatusMsg" class="field-hint" style="text-align:center; margin-top:10px;"></p>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnCloseReminderModal" data-i18n="btnClose">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 9. MODAL DE PUERTA ==================== -->
+  <div class="modal-backdrop" id="doorModal">
+    <div class="modal-stage">
+      <div class="sunburst-glow"></div>
+      <div class="modal-xmas-crown" id="modalXmasCrown">🎄 ✨ 🎁 ✨ 🎄</div>
+      <div class="door-pill-header" id="modalDoorHeaderPill">PUERTA 9</div>
+      <div class="reveal-card-container" id="modalCardContainer"></div>
+      <button type="button" class="modal-close-btn" id="btnCloseModal" data-i18n="btnCloseDoor">Cerrar puerta ✕</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+  <script src="commerce.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

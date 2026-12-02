@@ -1,0 +1,17 @@
+{
+  "name": "undetallito-regalo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "db:migrate": "node scripts/migrate.js",
+    "build": "node scripts/build-check.js",
+    "start": "node scripts/dev-server.js"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11",
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/functions": "^2.0.0",
+    "pg": "^8.13.3"
+  }
+}
