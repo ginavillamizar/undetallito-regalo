@@ -42,8 +42,11 @@
   <div class="landing-wrap" id="landingView">
 
     <div class="draft-resume-bar hidden" id="draftResumeBanner">
-      <span>✨ <span data-i18n="draftFor">Borrador para</span> <strong id="draftRecipientName">Valentina</strong></span>
-      <button type="button" class="draft-resume-btn" id="btnResumeDraft" data-i18n="draftContinue">Continuar →</button>
+      <span>📚 <strong id="draftCountLabel">1</strong> · <span data-i18n="draftFor">Último:</span> <strong id="draftRecipientName">Valentina</strong></span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="draft-resume-btn" id="btnOpenMyCalendarsLanding" style="background:rgba(255,231,154,0.22); color:var(--gold-light); border:1px solid var(--gold);" data-i18n="myCalsBtn">📚 Mis calendarios</button>
+        <button type="button" class="draft-resume-btn" id="btnResumeDraft" data-i18n="draftContinue">Continuar →</button>
+      </div>
     </div>
 
     <header class="landing-hero">
@@ -230,6 +233,7 @@
   <nav class="top-toolbar hidden" id="topToolbar">
     <div class="mode-tabs">
       <button class="mode-btn" id="btnBackToLanding" type="button" title="Inicio">🏠</button>
+      <button class="mode-btn" id="btnOpenMyCalendarsToolbar" type="button" title="Mis calendarios">📚 <span id="toolbarCalCount">1</span></button>
       <button class="mode-btn active" id="btnViewMode" type="button" data-i18n="tabView">🎁 Vista</button>
       <button class="mode-btn" id="btnEditMode" type="button">✏️ Personalizar (24)</button>
     </div>
@@ -530,6 +534,15 @@
           <p id="pwGiftSummary">Para Valentina · 24 fechas</p>
         </div>
 
+        <!-- BANNER AUTOMÁTICO SI TIENE UN 2DO CÓDIGO DISPONIBLE DEL PACK X2 -->
+        <div class="generated-code-banner hidden" id="pwSavedCodeBanner" style="margin-bottom:10px;">
+          <div style="font-size:0.76rem; color:#dcffe9; font-weight:800;" data-i18n="pwSavedCodeTag">💝 ¡TIENES UN CÓDIGO DISPONIBLE DE TU PACK X2!</div>
+          <div id="pwSavedCodeValue" style="font-size:1.35rem; font-weight:900; color:var(--gold-light); letter-spacing:0.1em; margin:4px 0;">UD-XXXXXX</div>
+          <button type="button" class="btn-primary-gold" id="btnRedeemSavedPackCode" style="width:100%;" data-i18n="pwUseSavedCodeBtn">
+            🔓 Activar este 2do calendario gratis ahora
+          </button>
+        </div>
+
         <div class="plan-choice-pills">
           <button type="button" class="plan-pill-radio active" data-plan="single">
             <strong data-i18n="pwPlan1">1 Calendario</strong><br>
@@ -708,8 +721,35 @@
           <button type="button" class="btn-whatsapp" id="btnSendCustomWa" data-i18n="btnSendWa">📲 Enviar a mi persona especial</button>
           <button type="button" class="btn-preview-recipient" id="btnPreviewRecipientLink" data-i18n="btnPreviewRec">👀 Ver cómo lo recibirá</button>
         </div>
+        <div class="generated-code-banner hidden" id="sharePack2NextBox" style="margin-top:12px;">
+          <div style="font-size:0.76rem; color:#dcffe9; font-weight:800; margin-bottom:6px;" data-i18n="sharePack2Left">💝 ¡Tienes un código libre guardado de tu Pack x2!</div>
+          <button type="button" class="btn-primary-gold" id="btnCreateSecondCalFromShare" style="width:100%; font-size:0.84rem;" data-i18n="shareCreateSecondBtn">
+            ➕ Crear mi 2do calendario independiente ahora
+          </button>
+        </div>
       </div>
       <button type="button" class="modal-close-btn" id="btnCloseShareModal" data-i18n="btnClose">Cerrar ✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 7B. MODAL MIS CALENDARIOS CREADOS ==================== -->
+  <div class="modal-backdrop" id="myCalendarsModal">
+    <div class="modal-stage">
+      <div class="share-modal-card" style="max-height:86vh; overflow-y:auto;">
+        <div class="share-modal-header">
+          <h3 data-i18n="myCalsTitle">📚 Mis calendarios creados</h3>
+          <p data-i18n="myCalsSub">Crea, edita o comparte varios calendarios independientes desde aquí.</p>
+        </div>
+        <div class="generated-code-banner hidden" id="myCalsUnusedCodesBox" style="margin-bottom:12px; padding:10px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#dcffe9;" data-i18n="myCalsUnusedLbl">🎟️ Códigos de 1 uso disponibles (Pack x2):</div>
+          <div id="myCalsUnusedCodesList" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center;"></div>
+        </div>
+        <div id="myCalendarsList" class="my-calendars-list"></div>
+        <button type="button" class="btn-primary-gold" id="btnCreateNewCalInModal" style="width:100%; margin-top:12px;" data-i18n="myCalsNewBtn">
+          ➕ Crear otro calendario nuevo
+        </button>
+      </div>
+      <button type="button" class="modal-close-btn" id="btnCloseMyCalendars" data-i18n="btnClose">Cerrar ✕</button>
     </div>
   </div>
 

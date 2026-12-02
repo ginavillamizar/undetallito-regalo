@@ -64,8 +64,19 @@ const TUPLE_DICT = {
   ],
   ctaCreate: ['🎁 Crear calendario gratis', '🎁 Create calendar for free', '🎁 Criar calendário grátis', '🎁 Créer gratuitement', '🎁 Kostenlos erstellen', '🎁 免费创建日历', '🎁 फ्री में कैलेंडर बनाएं', '🎁 أنشئ التقويم مجانًا'],
   microcopy: ['Pruébalo gratis · Solo pagas al final si decides enviarlo', 'Try for free · Pay only at the end when ready to send', 'Teste grátis · Pague só no final se decidir enviar', 'Essai gratuit · Payez uniquement à la fin pour l’envoyer', 'Kostenlos testen · Erst am Ende beim Senden bezahlen', '免费试用 · 决定发送时再付款', 'फ्री में बनाएं · केवल भेजते समय भुगतान करें', 'جرّبه مجانًا · ادفع فقط عند الإرسال'],
-  draftFor: ['Borrador para', 'Draft for', 'Rascunho para', 'Brouillon pour', 'Entwurf für', '草稿：致', 'ड्राफ्ट:', 'مسودة لـ'],
+  draftFor: ['Último:', 'Latest:', 'Último:', 'Dernier :', 'Zuletzt:', '最近：', 'नवीनतम:', 'الأخير:'],
   draftContinue: ['Continuar →', 'Continue →', 'Continuar →', 'Continuer →', 'Weiter →', '继续 →', 'जारी रखें →', 'متابعة ←'],
+  myCalsBtn: ['📚 Mis calendarios', '📚 My calendars', '📚 Meus calendários', '📚 Mes calendriers', '📚 Meine Kalender', '📚 我的日历', '📚 मेरे कैलेंडर', '📚 تقاويمي'],
+  myCalsTitle: ['📚 Mis calendarios creados', '📚 My Created Calendars', '📚 Meus Calendários Criados', '📚 Mes Calendriers Créés', '📚 Meine erstellten Kalender', '📚 我创建的日历', '📚 मेरे बनाए गए कैलेंडर', '📚 التقاويم التي أنشأتها'],
+  myCalsSub: ['Crea, edita o comparte varios calendarios independientes desde aquí.', 'Create, edit, or share multiple independent calendars right here.', 'Crie, edite ou compartilhe vários calendários independentes por aqui.', 'Créez, modifiez ou partagez plusieurs calendriers indépendants ici.', 'Erstelle, bearbeite oder teile hier mehrere unabhängige Kalender.', '在此创建、编辑或分享多个独立的专属日历。', 'यहाँ से कई अलग-अलग कैलेंडर बनाएं, एडिट करें या शेयर करें।', 'أنشئ أو عدّل أو شارك عدة تقاويم مستقلة من هنا.'],
+  myCalsUnusedLbl: ['🎟️ Códigos disponibles (Pack x2):', '🎟️ Available 2-Pack Codes:', '🎟️ Códigos disponíveis (Pack x2):', '🎟️ Codes disponibles (Pack x2) :', '🎟️ Verfügbare Codes (2er-Paket):', '🎟️ 可用激活码（双份装）：', '🎟️ उपलब्ध कोड (पैक x2):', '🎟️ الرموز المتاحة (باقة 2):'],
+  myCalsNewBtn: ['➕ Crear otro calendario nuevo', '➕ Create another calendar', '➕ Criar outro calendário novo', '➕ Créer un autre calendrier', '➕ Weiteren Kalender erstellen', '➕ 创建另一个新日历', '➕ एक और नया कैलेंडर बनाएं', '➕ إنشاء تقويم جديد آخر'],
+  myCalsOpen: ['✏️ Abrir', '✏️ Open', '✏️ Abrir', '✏️ Ouvrir', '✏️ Öffnen', '✏️ 打开', '✏️ खोलें', '✏️ فتح'],
+  myCalsDraftTag: ['📝 Borrador', '📝 Draft', '📝 Rascunho', '📝 Brouillon', '📝 Entwurf', '📝 草稿', '📝 ड्राफ्ट', '📝 مسودة'],
+  pwSavedCodeTag: ['💝 ¡TIENES UN CÓDIGO DISPONIBLE DE TU PACK X2!', '💝 YOU HAVE AN AVAILABLE CODE FROM YOUR 2-PACK!', '💝 VOCÊ TEM UM CÓDIGO DISPONÍVEL DO SEU PACK X2!', '💝 VOUS AVEZ UN CODE DISPONIBLE DE VOTRE PACK X2 !', '💝 DU HAST EINEN VERFÜGBAREN CODE AUS DEINEM 2ER-PAKET!', '💝 您有 1 个来自双份装的可用激活码！', '💝 आपके पास पैक x2 का 1 उपलब्ध कोड है!', '💝 لديك رمز متاح من باقة التقويمين!'],
+  pwUseSavedCodeBtn: ['🔓 Activar este calendario gratis con mi código', '🔓 Activate this calendar free with my code', '🔓 Ativar este calendário grátis com meu código', '🔓 Activer gratuitement avec mon code', '🔓 Diesen Kalender kostenlos mit meinem Code aktivieren', '🔓 使用我的激活码免费激活此日历', '🔓 मेरे कोड से इसे मुफ्त एक्टिवेट करें', '🔓 تفعيل هذا التقويم مجانًا برمزي'],
+  sharePack2Left: ['💝 ¡Tienes un código libre guardado de tu Pack x2!', '💝 You have 1 unused code saved from your 2-Pack!', '💝 Você tem 1 código livre salvo do seu Pack x2!', '💝 Il vous reste 1 code libre de votre Pack x2 !', '💝 Du hast noch 1 freien Code aus deinem 2er-Paket!', '💝 您的双份装还剩 1 个未使用的激活码！', '💝 आपके पैक x2 का 1 कोड अभी बाकी है!', '💝 لديك رمز إضافي متبقٍ من باقة التقويمين!'],
+  shareCreateSecondBtn: ['➕ Crear mi 2do calendario independiente ahora', '➕ Create my 2nd independent calendar now', '➕ Criar meu 2º calendário independente agora', '➕ Créer mon 2e calendrier indépendant', '➕ Jetzt meinen 2. Kalender erstellen', '➕ 立即创建我的第 2 个独立日历', '➕ अभी मेरा दूसरा कैलेंडर बनाएं', '➕ إنشاء تقويمي الثاني المستقل الآن'],
 
   // Demo section
   demoEyebrow: ['👆 Toca una puerta para probarlo en vivo', '👆 Tap any door to try it live', '👆 Toque em uma porta para testar ao vivo', '👆 Touchez une porte pour tester en direct', '👆 Tippe auf ein Türchen zum Live-Testen', '👆 点击任意门实时体验', '👆 लाइव देखने के लिए किसी दरवाजे पर टैप करें', '👆 اضغط على أي باب للتجربة المباشرة'],
@@ -393,6 +404,10 @@ function applyLanguage(langCode, userTriggered) {
   const pwModal = document.getElementById('paywallModal');
   if (pwModal && pwModal.classList.contains('open') && typeof refreshPaywallTexts === 'function') {
     refreshPaywallTexts();
+  }
+  const myCalsModal = document.getElementById('myCalendarsModal');
+  if (myCalsModal && myCalsModal.classList.contains('open') && typeof window.renderMyCalendarsModal === 'function') {
+    window.renderMyCalendarsModal();
   }
   const unwrapEl = document.getElementById('unwrapOverlay');
   if (unwrapEl && !unwrapEl.classList.contains('hidden') && typeof render3dWrapArt === 'function') {

@@ -4,6 +4,8 @@
 
 const SELLER_CONFIG_KEY = 'un_detallito_seller_cfg_v4';
 const UNWRAPPED_SESSION_KEY = 'un_detallito_unwrapped_v4';
+const PROJECTS_LIST_KEY = 'un_detallito_projects_v1';
+const UNUSED_CODES_KEY = 'un_detallito_unused_codes_v1';
 
 const DEFAULT_SELLER_CONFIG = {
   brandName: 'UnDetallito',
@@ -229,8 +231,194 @@ async function loadCloudCalendarIfPresent() {
   } catch (e) {}
 }
 
+// ==================== MULTI-CALENDARIOS & BILLETERA PACK X2 ====================
+function getUnusedCodes() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(UNUSED_CODES_KEY) || '[]');
+    return Array.isArray(arr) ? arr.filter(Boolean) : [];
+  } catch (e) { return []; }
+}
+
+function addUnusedCode(code) {
+  if (!code) return;
+  const clean = String(code).trim().toUpperCase();
+  const list = getUnusedCodes();
+  if (!list.includes(clean)) {
+    list.push(clean);
+    try { localStorage.setItem(UNUSED_CODES_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+}
+
+function removeUnusedCode(code) {
+  if (!code) return;
+  const clean = String(code).trim().toUpperCase();
+  const next = getUnusedCodes().filter((c) => c !== clean);
+  try { localStorage.setItem(UNUSED_CODES_KEY, JSON.stringify(next)); } catch (e) {}
+}
+
+function getProjectsList() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(PROJECTS_LIST_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveProjectsList(list) {
+  try { localStorage.setItem(PROJECTS_LIST_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function ensureProjectId(targetObj) {
+  const ref = targetObj || appData;
+  if (!ref.projectId) {
+    ref.projectId = 'cal_' + Math.random().toString(36).slice(2, 9);
+  }
+  return ref.projectId;
+}
+
+function syncActiveProjectIntoList() {
+  if (isRecipientViewMode() || !appData) return;
+  ensureProjectId(appData);
+  const list = getProjectsList();
+  const snapshot = { ...appData, updatedAt: Date.now() };
+  const idx = list.findIndex((p) => p && p.projectId === appData.projectId);
+  if (idx >= 0) list[idx] = snapshot;
+  else list.unshift(snapshot);
+  saveProjectsList(list);
+  updateProjectsCountersUI();
+}
+
+const _origSaveAppData = window.saveAppData || saveAppData;
+saveAppData = window.saveAppData = function () {
+  _origSaveAppData();
+  syncActiveProjectIntoList();
+};
+
+const _origOpenShareModal = window.openShareModal || openShareModal;
+openShareModal = window.openShareModal = async function () {
+  await _origOpenShareModal();
+  const packNext = document.getElementById('sharePack2NextBox');
+  if (packNext) packNext.classList.toggle('hidden', getUnusedCodes().length === 0);
+};
+
+function updateProjectsCountersUI() {
+  const list = getProjectsList();
+  const count = list.length;
+  const landCnt = document.getElementById('draftCountLabel');
+  if (landCnt) landCnt.textContent = count || 1;
+  const tbCnt = document.getElementById('toolbarCalCount');
+  if (tbCnt) tbCnt.textContent = count || 1;
+}
+
+function switchToProject(projectId, openShareDirectly) {
+  const list = getProjectsList();
+  const found = list.find((p) => p && p.projectId === projectId);
+  if (!found) return;
+  const def = createDefaultData();
+  appData = {
+    ...def,
+    ...found,
+    doors: { ...def.doors, ...(found.doors || {}) },
+    openedDoors: loadOpenedDoors()
+  };
+  _origSaveAppData();
+  document.getElementById('myCalendarsModal').classList.remove('open');
+  enterCreatorStudio(!openShareDirectly);
+  if (openShareDirectly) setTimeout(() => openShareModal(), 150);
+}
+
+function deleteProjectById(projectId) {
+  let list = getProjectsList().filter((p) => p && p.projectId !== projectId);
+  saveProjectsList(list);
+  if (appData && appData.projectId === projectId) {
+    if (list.length > 0) {
+      const next = list[0];
+      const def = createDefaultData();
+      appData = { ...def, ...next, doors: { ...def.doors, ...(next.doors || {}) } };
+      _origSaveAppData();
+    } else {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appData = createDefaultData();
+    }
+  }
+  updateProjectsCountersUI();
+  renderMyCalendarsModal();
+  if (!document.getElementById('landingView').classList.contains('hidden')) showLandingPage();
+  else enterCreatorStudio(true);
+}
+
+window.renderMyCalendarsModal = function () {
+  if (hasStartedCreatorDraft() && getProjectsList().length === 0) syncActiveProjectIntoList();
+  const list = getProjectsList();
+  const unused = getUnusedCodes();
+
+  const unusedBox = document.getElementById('myCalsUnusedCodesBox');
+  const unusedList = document.getElementById('myCalsUnusedCodesList');
+  if (unusedBox && unusedList) {
+    if (unused.length > 0) {
+      unusedBox.classList.remove('hidden');
+      unusedList.innerHTML = unused.map((c) =>
+        `<button type="button" class="unused-code-chip" data-copycode="${c}" title="Copiar">${c} 📋</button>`
+      ).join('');
+      unusedList.querySelectorAll('[data-copycode]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const code = b.getAttribute('data-copycode');
+          if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+          showToast(`📋 ${code}`);
+        });
+      });
+    } else {
+      unusedBox.classList.add('hidden');
+    }
+  }
+
+  const box = document.getElementById('myCalendarsList');
+  if (!box) return;
+  if (list.length === 0) {
+    box.innerHTML = `<div style="text-align:center;font-size:0.8rem;opacity:0.8;padding:12px;">0 calendarios creados aún.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((proj) => {
+    const isCurrent = appData && appData.projectId === proj.projectId;
+    const isPaid = Boolean(proj.paidCode && proj.paidVerified);
+    const doorsCnt = getTotalDoors(proj);
+    const occIcon = (getOccasionMeta(proj.occasion).shortLabel || '🎁').split(' ')[0];
+    const badgeHtml = isPaid
+      ? `<span class="paid-badge-pill" style="font-size:0.68rem;padding:2px 8px;">${tr('badgeActivated', '✓ Activado')}</span>`
+      : `<span style="font-size:0.68rem;opacity:0.8;">${tr('myCalsDraftTag', '📝 Borrador')}</span>`;
+    return `
+      <div class="my-cal-card ${isCurrent ? 'active-project' : ''}">
+        <div class="my-cal-meta">
+          <strong>${occIcon} ${tr('forWord', 'Para')} ${proj.recipient || 'Valentina'}</strong>
+          <span>${doorsCnt} fechas · ${badgeHtml}</span>
+        </div>
+        <div class="my-cal-actions">
+          <button type="button" class="my-cal-btn primary" data-openproj="${proj.projectId}">${tr('myCalsOpen', '✏️ Abrir')}</button>
+          ${isPaid ? `<button type="button" class="my-cal-btn" data-shareproj="${proj.projectId}" title="Link">🔗</button>` : ''}
+          <button type="button" class="my-cal-btn" data-delproj="${proj.projectId}" title="Eliminar">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-openproj]').forEach((b) => {
+    b.addEventListener('click', () => switchToProject(b.getAttribute('data-openproj'), false));
+  });
+  box.querySelectorAll('[data-shareproj]').forEach((b) => {
+    b.addEventListener('click', () => switchToProject(b.getAttribute('data-shareproj'), true));
+  });
+  box.querySelectorAll('[data-delproj]').forEach((b) => {
+    b.addEventListener('click', () => deleteProjectById(b.getAttribute('data-delproj')));
+  });
+};
+
+function openMyCalendarsModal() {
+  playChristmasSfx('tab_switch');
+  window.renderMyCalendarsModal();
+  document.getElementById('myCalendarsModal').classList.add('open');
+}
+
 function hasStartedCreatorDraft() {
-  try { return Boolean(localStorage.getItem(STORAGE_KEY)); } catch (e) { return false; }
+  try { return Boolean(localStorage.getItem(STORAGE_KEY)) || getProjectsList().length > 0; } catch (e) { return false; }
 }
 
 function openSupportWhatsApp() {
@@ -252,7 +440,9 @@ function showLandingPage() {
 
   const resumeBar = document.getElementById('draftResumeBanner');
   if (resumeBar) {
-    if (hasStartedCreatorDraft()) {
+    if (hasStartedCreatorDraft() || getUnusedCodes().length > 0) {
+      if (hasStartedCreatorDraft() && getProjectsList().length === 0) syncActiveProjectIntoList();
+      updateProjectsCountersUI();
       document.getElementById('draftRecipientName').textContent = appData.recipient || 'Valentina';
       resumeBar.classList.remove('hidden');
     } else resumeBar.classList.add('hidden');
@@ -355,17 +545,19 @@ function openLandingDemoDoor(dayNum) {
 }
 
 // ==================== WIZARD ====================
-function openWizardModal() {
+function openWizardModal(forceNewProject) {
   playChristmasSfx('tab_switch');
+  const shouldCreateNew = Boolean(forceNewProject === true || hasStartedCreatorDraft());
+  wizardState.isNewProject = shouldCreateNew;
   wizardState.step = 1;
-  wizardState.occasion = appData.occasion || 'navidad';
-  wizardState.theme = appData.theme || 'nochebuena';
+  wizardState.occasion = shouldCreateNew ? 'navidad' : (appData.occasion || 'navidad');
+  wizardState.theme = shouldCreateNew ? 'nochebuena' : (appData.theme || 'nochebuena');
   wizardState.customColors = Array.isArray(appData.customColors) ? [...appData.customColors] : ['#2b0918', '#c92a5a', '#f5c451'];
-  wizardState.wrap = appData.wrap || 'sobre';
-  wizardState.recipient = hasStartedCreatorDraft() ? appData.recipient : '';
-  wizardState.sender = hasStartedCreatorDraft() ? appData.sender : '';
-  wizardState.startDate = appData.startDate || '2026-12-01';
-  wizardState.endDate = appData.endDate || '2026-12-24';
+  wizardState.wrap = shouldCreateNew ? 'sobre' : (appData.wrap || 'sobre');
+  wizardState.recipient = '';
+  wizardState.sender = hasStartedCreatorDraft() ? (appData.sender || '') : '';
+  wizardState.startDate = '2026-12-01';
+  wizardState.endDate = '2026-12-24';
   renderWizardStep();
   document.getElementById('wizardModal').classList.add('open');
 }
@@ -453,13 +645,18 @@ function finishWizardAndOpenStudio() {
     return;
   }
 
-  if (appData.cloudSlug && appData.recipient !== wizardState.recipient.trim()) {
+  if (wizardState.isNewProject) {
+    if (hasStartedCreatorDraft()) syncActiveProjectIntoList();
+    appData = createDefaultData();
+    ensureProjectId(appData);
+  } else if (appData.cloudSlug && appData.recipient !== wizardState.recipient.trim()) {
     appData.cloudSlug = '';
     appData.editToken = '';
     appData.paidCode = '';
     appData.paidVerified = false;
     appData.orderId = '';
   }
+  ensureProjectId(appData);
 
   appData.occasion = wizardState.occasion;
   appData.theme = wizardState.theme;
@@ -559,6 +756,22 @@ function openPaywallModal() {
   refreshPaywallTexts();
   document.getElementById('generatedCodeBanner').classList.add('hidden');
 
+  const savedCodes = getUnusedCodes();
+  const savedBanner = document.getElementById('pwSavedCodeBanner');
+  if (savedBanner) {
+    if (savedCodes.length > 0) {
+      const nextCode = savedCodes[0];
+      document.getElementById('pwSavedCodeValue').textContent = nextCode;
+      document.getElementById('btnRedeemSavedPackCode').onclick = async () => {
+        document.getElementById('inpUnlockCode').value = nextCode;
+        await verifyManualSingleUseCode();
+      };
+      savedBanner.classList.remove('hidden');
+    } else {
+      savedBanner.classList.add('hidden');
+    }
+  }
+
   const qrImg = document.getElementById('pwNequiQrImg');
   if (qrImg) {
     if (cfg.nequiQrDataUrl) { qrImg.src = cfg.nequiQrDataUrl; qrImg.classList.remove('hidden'); }
@@ -576,7 +789,9 @@ function updatePaidBadgeUI() {
 }
 
 function activateWithVerifiedSingleUseCode(codeStr) {
-  appData.paidCode = codeStr.trim().toUpperCase();
+  const clean = codeStr.trim().toUpperCase();
+  removeUnusedCode(clean);
+  appData.paidCode = clean;
   appData.paidVerified = true;
   saveAppData();
   updatePaidBadgeUI();
@@ -635,7 +850,8 @@ async function handleAutoVerifyReceipt() {
       document.getElementById('lblGeneratedOneTimeCode').textContent = data.unlockCode;
       const bonusEl = document.getElementById('lblGeneratedBonusCode');
       if (data.bonusCode) {
-        bonusEl.textContent = `🎁 #2: ${data.bonusCode}`;
+        addUnusedCode(data.bonusCode);
+        bonusEl.textContent = `🎁 2do código guardado en Mis calendarios: ${data.bonusCode}`;
         bonusEl.classList.remove('hidden');
       } else {
         bonusEl.classList.add('hidden');
@@ -862,10 +1078,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   ['btnHeroStartWizard', 'btnPricingStartWizard', 'btnStickyStartWizard'].forEach((id) => {
-    document.getElementById(id).addEventListener('click', openWizardModal);
+    document.getElementById(id).addEventListener('click', () => openWizardModal(hasStartedCreatorDraft()));
   });
   document.getElementById('btnResumeDraft').addEventListener('click', () => enterCreatorStudio(true));
   document.getElementById('btnBackToLanding').addEventListener('click', showLandingPage);
+  document.getElementById('btnOpenMyCalendarsLanding').addEventListener('click', openMyCalendarsModal);
+  document.getElementById('btnOpenMyCalendarsToolbar').addEventListener('click', openMyCalendarsModal);
+  document.getElementById('btnCloseMyCalendars').addEventListener('click', () => document.getElementById('myCalendarsModal').classList.remove('open'));
+  document.getElementById('btnCreateNewCalInModal').addEventListener('click', () => {
+    document.getElementById('myCalendarsModal').classList.remove('open');
+    openWizardModal(true);
+  });
+  document.getElementById('btnCreateSecondCalFromShare').addEventListener('click', () => {
+    document.getElementById('shareModal').classList.remove('open');
+    openWizardModal(true);
+  });
 
   document.querySelectorAll('.demo-door-btn').forEach((btn) => {
     btn.addEventListener('click', () => openLandingDemoDoor(Number(btn.getAttribute('data-demo-day'))));
